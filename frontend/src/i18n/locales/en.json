@@ -1,0 +1,145 @@
+{
+  "brand": { "name": "VivahCraft", "tagline": "Your story deserves a beautiful beginning." },
+  "nav": {
+    "home": "Home", "templates": "Templates", "languages": "Languages", "pricing": "Pricing", "faq": "FAQ",
+    "login": "Log in", "register": "Sign up", "create": "Create Free Biodata", "menu": "Menu", "close": "Close",
+    "interfaceLanguage": "Language"
+  },
+  "hero": {
+    "badge": "Marriage biodata in 9 Indian languages",
+    "title": "Your story deserves a beautiful beginning.",
+    "desc": "Create elegant marriage biodata in multiple Indian languages. Choose a template, add your details, and download a beautiful PDF.",
+    "cta1": "Create Free Biodata",
+    "cta2": "Explore Templates",
+    "note": "No credit card needed. Optional details stay optional.",
+    "previewLabel": "Live preview",
+    "previewLanguage": "Preview language",
+    "previewTemplate": "Preview template"
+  },
+  "lang": {
+    "title": "Write your biodata in your own language",
+    "desc": "Pick a language and watch the document change. Every script gets a proper font, so the text looks the way your family would write it.",
+    "script": "{{script}} script",
+    "selected": "Selected",
+    "pageTitle": "Marriage biodata in 9 Indian languages",
+    "pageDesc": "English, Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada and Malayalam.",
+    "bilingualTitle": "Bilingual biodata is on the way",
+    "bilingualDesc": "Soon you will be able to show two languages side by side, for example English and Marathi."
+  },
+  "tpl": {
+    "title": "Templates made for real biodata",
+    "desc": "Each template has its own layout, not just a new colour. Try them with sample details below.",
+    "pageTitle": "Marriage biodata templates",
+    "pageDesc": "Three layouts are ready to use today. More are being designed.",
+    "free": "Free", "premium": "Premium", "soon": "Coming soon", "viewAll": "View all templates",
+    "use": "Use this template", "category": { "traditional": "Traditional", "modern": "Modern", "regional": "Regional", "minimal": "Minimal" },
+    "filter": { "all": "All", "free": "Free", "premium": "Premium" },
+    "previewIn": "Preview in"
+  },
+  "how": {
+    "title": "From details to PDF in minutes",
+    "s1": { "title": "Choose language and design", "desc": "Pick one of nine languages and a template that suits your family." },
+    "s2": { "title": "Add your details", "desc": "Fill a short step-by-step form. Skip anything you would rather not share." },
+    "s3": { "title": "Download your PDF", "desc": "Get a clean A4 document, ready to print or send." }
+  },
+  "feat": {
+    "title": "Everything a good biodata needs",
+    "f1": { "title": "Live preview", "desc": "See every change on the document as you type." },
+    "f2": { "title": "Proper Indian fonts", "desc": "Devanagari, Tamil, Telugu and more render correctly in the preview and the PDF." },
+    "f3": { "title": "Optional means optional", "desc": "Religion, caste, income and horoscope are never required." },
+    "f4": { "title": "Private by default", "desc": "Your biodata is visible only to you. No public links." },
+    "f5": { "title": "Crop and place your photo", "desc": "Upload, crop and position a photo that fits the layout." },
+    "f6": { "title": "Made for families", "desc": "Keep several biodata for siblings or relatives in one account." }
+  },
+  "price": {
+    "title": "Simple, honest pricing",
+    "desc": "Start free. Pay once if you want premium designs, or subscribe if you make many biodata.",
+    "free": { "name": "Free", "blurb": "Try it with no commitment." },
+    "premium": { "name": "Premium", "blurb": "One payment for one biodata." },
+    "creator": { "name": "Creator", "blurb": "For bureaus and large families." },
+    "per": { "free": "forever", "one-time": "one-time", "subscription": "for 30 days" },
+    "popular": "Most popular",
+    "cta": { "free": "Start free", "premium": "Get Premium", "creator": "Become a Creator" },
+    "features": {
+      "freeTemplates": "Free templates", "basicCreation": "Basic biodata creation", "livePreview": "Live preview", "limitedPdf": "Limited PDF download",
+      "premiumTemplates": "Premium templates", "noWatermark": "Watermark-free PDF", "pdfAndImage": "PDF and image export", "unlimitedEdits": "Unlimited edits for the purchased biodata",
+      "multipleProfiles": "Multiple biodata profiles", "multipleDownloads": "Multiple downloads", "cloudManagement": "Cloud profile management"
+    },
+    "note": "Prices are in Indian rupees and include applicable taxes. Payments launch together with accounts."
+  },
+  "faq": {
+    "title": "Questions, answered",
+    "pageDesc": "Everything you may want to know before creating your biodata.",
+    "q1": { "q": "Is it really free to start?", "a": "Yes. You can create a biodata, use the free templates and see the live preview without paying. Free downloads are limited and carry a small watermark." },
+    "q2": { "q": "Which languages are supported?", "a": "English, Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada and Malayalam. The document and the PDF use fonts made for each script." },
+    "q3": { "q": "Do I have to share my religion, caste or income?", "a": "No. Those fields are optional and are left out of the document if you leave them empty." },
+    "q4": { "q": "Who can see my biodata?", "a": "Only you. Biodata is private by default and there are no public links." },
+    "q5": { "q": "Can I make a biodata for someone else?", "a": "Yes. Parents, siblings and marriage bureaus can create biodata on someone's behalf." },
+    "q6": { "q": "Can I delete my data?", "a": "Yes. You will be able to delete any biodata, or your whole account, from the dashboard." }
+  },
+  "final": { "title": "Ready to begin?", "desc": "Create your first biodata for free and see it come together as you type.", "cta": "Create Free Biodata" },
+  "auth": {
+    "loginTitle": "Welcome back", "loginDesc": "Log in to continue with your biodata.",
+    "registerTitle": "Create your account", "registerDesc": "Save your biodata and come back to it anytime.",
+    "name": "Full name", "email": "Email", "password": "Password", "confirm": "Confirm password",
+    "submitLogin": "Log in", "submitRegister": "Create account", "submitting": "Please wait…",
+    "forgot": "Forgot password?", "noAccount": "New here?", "haveAccount": "Already have an account?",
+    "google": "Continue with Google", "or": "or",
+    "unavailable": "Accounts are not available yet. Sign-in is being built and will be switched on soon.",
+    "errors": {
+      "name": "Please enter your name.", "email": "Enter a valid email address.", "passwordMin": "Use at least 8 characters.",
+      "passwordMatch": "Passwords do not match.", "required": "This field is required."
+    }
+  },
+  "footer": {
+    "about": "Beautiful marriage biodata in your own language.",
+    "product": "Product", "company": "Legal", "privacy": "Privacy Policy", "terms": "Terms & Conditions",
+    "rights": "© {{year}} VivahCraft. All rights reserved."
+  },
+  "legal": {
+    "updated": "Last updated: {{date}}",
+    "privacyTitle": "Privacy Policy",
+    "privacy": [
+      { "h": "What we collect", "p": "Account details such as your name and email, and the biodata content you choose to enter, including any photo you upload." },
+      { "h": "How biodata is treated", "p": "Biodata is private by default. It is not published on public pages and is only visible to your account." },
+      { "h": "Optional information", "p": "Fields such as religion, caste, income and horoscope are optional. Empty optional fields are not stored or shown." },
+      { "h": "Payments", "p": "Payments are handled by Razorpay. We do not store card or UPI details." },
+      { "h": "Your control", "p": "You can edit or delete any biodata, and delete your account, at any time." },
+      { "h": "Contact", "p": "Questions about privacy can be sent to the support address shown on the contact page once it is live." }
+    ],
+    "termsTitle": "Terms & Conditions",
+    "terms": [
+      { "h": "Using the service", "p": "VivahCraft helps you create marriage biodata documents. You are responsible for the accuracy of what you enter." },
+      { "h": "Your content", "p": "You own the content you create. You give us permission to store and process it to provide the service." },
+      { "h": "Acceptable use", "p": "Do not enter information about someone without their knowledge, or use the service to mislead or harass others." },
+      { "h": "Plans and payments", "p": "Premium and Creator plans are billed as described on the pricing page. Digital purchases are delivered immediately." },
+      { "h": "Changes", "p": "We may update these terms as the product evolves. Material changes will be announced in the product." }
+    ],
+    "notice": "Draft text for review. Have it checked by a legal professional before launch."
+  },
+  "tplItems": {
+    "classic-traditional": { "name": "Classic Traditional", "desc": "Centered layout with an ornamental border and timeless serif type." },
+    "royal-burgundy": { "name": "Royal Burgundy", "desc": "Deep burgundy header band with a two-column body." },
+    "minimal-modern": { "name": "Minimal Modern", "desc": "Photo sidebar, generous whitespace, quiet typography." },
+    "elegant-gold": { "name": "Elegant Gold", "desc": "Gold accents on ivory." },
+    "floral-wedding": { "name": "Floral Wedding", "desc": "Soft floral corners and script headings." },
+    "maharashtrian-traditional": { "name": "Maharashtrian Traditional", "desc": "Inspired by Maharashtrian wedding motifs." },
+    "south-indian-traditional": { "name": "South Indian Traditional", "desc": "Temple-border styling with kolam accents." },
+    "modern-professional": { "name": "Modern Professional", "desc": "Structured, résumé-like layout." },
+    "premium-ivory": { "name": "Premium Ivory", "desc": "Ivory paper texture with embossed headings." },
+    "simple-clean": { "name": "Simple Clean", "desc": "Plain single-column layout, no ornament." }
+  },
+  "notFound": { "title": "Page not found", "desc": "The page you are looking for does not exist.", "cta": "Back to home" },
+  "bio": {
+    "title": "Marriage Biodata",
+    "personal": "Personal Details", "family": "Family Details", "about": "About",
+    "dob": "Date of birth", "height": "Height", "religion": "Religion", "education": "Education", "occupation": "Occupation",
+    "income": "Annual income", "location": "Location", "father": "Father", "mother": "Mother", "siblings": "Siblings",
+    "sample": {
+      "name": "Ananya Deshmukh", "dob": "14 March 1998", "height": "5 ft 4 in", "religion": "Hindu",
+      "education": "MBA (Finance)", "occupation": "Financial Analyst", "income": "₹12 LPA", "location": "Pune, Maharashtra",
+      "father": "Rajesh Deshmukh (Business)", "mother": "Sunita Deshmukh (Homemaker)", "siblings": "One younger brother",
+      "about": "Warm, family-oriented and career-minded. Enjoys classical music, travel and cooking."
+    }
+  }
+}

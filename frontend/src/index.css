@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #fffcf7;
+    --bg-alt: #f8f1e8;
+    --accent: #7b263a;
+    --accent-2: #c7a66a;
+    --text: #2b2423;
+    --text-muted: #827773;
+  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-wine; outline-style: solid; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-wine text-ivory shadow-card hover:bg-wine-dark; }
+  .btn-secondary { @apply btn border border-wine/30 bg-transparent text-wine hover:bg-wine-soft; }
+  .card { @apply rounded-3xl border border-gold/25 bg-white/70 shadow-card; }
+  .input { @apply w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/15; }
+  .pattern-dots { background-image: radial-gradient(rgba(199, 166, 106, 0.28) 1px, transparent 1px); background-size: 22px 22px; }
+}

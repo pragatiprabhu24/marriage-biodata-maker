@@ -1,6 +1,8 @@
-/** Illustrated placeholder portrait for sample documents. */
-export function Avatar({ photoUrl, tone = '#EFE3C8' }: { photoUrl?: string; tone?: string }) {
-  if (photoUrl) return <img src={photoUrl} alt="" className="h-full w-full object-cover" />;
+import type { BiodataView } from './view';
+
+/** The biodata photo, or the illustrated placeholder portrait used on sample documents. */
+export function Avatar({ photo, tone = '#EFE3C8' }: { photo: Exclude<BiodataView['photo'], null>; tone?: string }) {
+  if (photo !== 'placeholder') return <img src={photo.url} alt="" className="h-full w-full object-cover" />;
   return (
     <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
       <rect width="100" height="100" fill={tone} />

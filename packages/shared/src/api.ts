@@ -1,5 +1,6 @@
 import type { LanguageCode } from './languages';
 import type { PlanConfig } from './plans';
+import type { BiodataContent } from './biodata';
 
 /** Response shapes shared by the API and the web client. */
 
@@ -24,6 +25,9 @@ export interface BiodataSummary {
   downloads: number;
   createdAt: string;
   updatedAt: string;
+  content: BiodataContent;
+  /** Changes whenever the biodata photo changes; use as a cache-busting query param. Null when no photo. */
+  photoVersion: string | null;
 }
 
 export interface DashboardStats {

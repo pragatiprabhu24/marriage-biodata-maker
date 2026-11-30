@@ -30,3 +30,9 @@
   .input { @apply w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/15; }
   .pattern-dots { background-image: radial-gradient(rgba(199, 166, 106, 0.28) 1px, transparent 1px); background-size: 22px 22px; }
 }
+
+/* Letter-spacing breaks apart Indic conjuncts and vowel signs, so biodata pages in
+   non-Latin scripts never use it (templates letter-space their small caps headings). */
+.biodata-page:not(:lang(en)) * {
+  letter-spacing: normal !important;
+}

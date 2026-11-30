@@ -1,11 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Copy, Download, Eye, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, type BiodataSummary } from '@vivahcraft/shared';
 import { BiodataPreview } from '@/templates/BiodataPreview';
-import { layoutFor } from './templateLayout';
+import { layoutFor, viewForBiodata } from './templateLayout';
 
 interface Props {
   biodata: BiodataSummary;
@@ -68,12 +68,13 @@ export function BiodataCard({ biodata, onPreview, onDuplicate, onDelete, busy }:
   const lang = LANGUAGES.find((l) => l.code === biodata.language);
   const edited = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(biodata.updatedAt));
   const downloadHint = useId();
+  const view = useMemo(() => viewForBiodata(biodata), [biodata]);
 
   return (
     <motion.article layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} className="card flex flex-col p-4">
       <button type="button" onClick={() => onPreview(biodata)} className="group block overflow-hidden rounded-xl border border-gold/20" aria-label={t('biodata.previewOf', { title: biodata.title })}>
         <div className="pointer-events-none max-h-56 overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
-          <BiodataPreview layout={layoutFor(biodata.templateId)} lang={biodata.language} />
+          <BiodataPreview layout={layoutFor(biodata.templateId)} view={view} />
         </div>
       </button>
       <div className="mt-4 flex-1">
@@ -87,7 +88,7 @@ export function BiodataCard({ biodata, onPreview, onDuplicate, onDelete, busy }:
         <button type="button" onClick={() => onPreview(biodata)} className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-ink/70 hover:bg-wine-soft hover:text-wine" aria-label={t('biodata.preview')}>
           <Eye size={17} aria-hidden="true" />
         </button>
-        {/* PDF export ships with the editor; disabled rather than pretending to work. */}
+        {/* PDF export is the next phase; disabled rather than pretending to work. */}
         <button type="button" disabled aria-describedby={downloadHint} title={t('biodata.downloadSoon')} className="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full border border-gold/30 text-ink/30" aria-label={t('biodata.download')}>
           <Download size={17} aria-hidden="true" />
         </button>

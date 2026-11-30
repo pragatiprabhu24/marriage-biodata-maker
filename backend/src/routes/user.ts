@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { createReadStream } from 'node:fs';
 import bcrypt from 'bcryptjs';
-import multer from 'multer';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { LANGUAGE_CODES, nameSchema, passwordSchema } from '@vivahcraft/shared';
@@ -10,7 +9,8 @@ import { asyncHandler } from '../utils/asyncHandler';
 import { currentUser, requireAuth } from '../middleware/requireAuth';
 import { endSession, startSession } from '../services/session';
 import { toSessionUser } from '../services/users';
-import { AVATAR_MAX_BYTES, avatarPath, contentTypeFor, deleteAvatar, detectImage, saveAvatar } from '../services/avatars';
+import { avatarPath, contentTypeFor, deleteAvatar, deleteImage, detectImage, saveAvatar } from '../services/avatars';
+import { singlePhoto } from '../middleware/imageUpload';
 import { BCRYPT_ROUNDS } from './auth';
 
 export const userRouter = Router();
@@ -42,18 +42,7 @@ userRouter.put('/profile', asyncHandler(async (req, res) => {
 
 // ---------- Profile photo ----------
 
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: AVATAR_MAX_BYTES, files: 1 } });
-
-userRouter.post('/avatar', (req, res, next) => {
-  upload.single('photo')(req, res, (err: unknown) => {
-    if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
-      res.status(413).json({ error: { message: 'Photo must be 2 MB or smaller.' } });
-      return;
-    }
-    if (err) return next(err);
-    next();
-  });
-}, asyncHandler(async (req, res) => {
+userRouter.post('/avatar', singlePhoto, asyncHandler(async (req, res) => {
   const file = req.file;
   const kind = file ? detectImage(file.buffer) : null;
   if (!file || !kind) {
@@ -123,8 +112,10 @@ userRouter.delete('/', sensitiveLimiter, asyncHandler(async (req, res) => {
     res.status(400).json({ error: { message: 'Your password is incorrect.' } });
     return;
   }
+  const photos = await prisma.biodata.findMany({ where: { userId: me.id, photoFile: { not: null } }, select: { photoFile: true } });
   await prisma.user.delete({ where: { id: me.id } }); // cascades to biodata, tokens and payment rows
   await deleteAvatar(me.avatarFile);
+  await Promise.all(photos.map((p) => deleteImage('biodata', p.photoFile)));
   endSession(res);
   res.json({ data: { ok: true } });
 }));

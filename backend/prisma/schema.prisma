@@ -48,8 +48,10 @@ model Biodata {
   title      String
   language   String
   templateId String
-  /// JSON-encoded form content. Filled in by the editor.
+  /// JSON-encoded form content (see biodataContentSchema in @vivahcraft/shared).
   content    String    @default("{}")
+  /// Stored file name inside UPLOAD_DIR/biodata. Served only to the owner.
+  photoFile  String?
   downloads  Int       @default(0)
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt

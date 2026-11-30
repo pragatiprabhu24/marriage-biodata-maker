@@ -1,15 +1,35 @@
 import { Avatar } from './Avatar';
-import type { BiodataView, Row } from './view';
+import type { BiodataView, ViewSection } from './view';
 
-function Section({ heading, rows }: { heading: string; rows: Row[] }) {
+function Section({ section }: { section: ViewSection }) {
   return (
     <section>
-      <h3 className="mb-[0.7em] text-[0.8em] font-semibold uppercase tracking-[0.25em] text-[#827773]">{heading}</h3>
-      <dl className="divide-y divide-[#2B2423]/10">
-        {rows.map((r) => (
-          <div key={r.label} className="flex justify-between gap-[1em] py-[0.5em]">
-            <dt className="text-[#827773]">{r.label}</dt>
-            <dd className="text-right font-medium">{r.value}</dd>
+      <h3 className="mb-[0.7em] text-[0.8em] font-semibold uppercase tracking-[0.25em] text-[#827773]">{section.heading}</h3>
+      {section.rows.length > 0 && (
+        <dl className="divide-y divide-[#2B2423]/10 group-data-[dense=true]:grid group-data-[dense=true]:grid-cols-2 group-data-[dense=true]:gap-x-[1.4em] group-data-[dense=true]:divide-y-0">
+          {section.rows.map((r) => (
+            <div key={r.label} className="flex justify-between gap-[1em] py-[0.5em] group-data-[dense=true]:block group-data-[dense=true]:border-b group-data-[dense=true]:border-[#2B2423]/10 group-data-[dense=true]:py-[0.35em]">
+              <dt className="shrink-0 text-[#827773] group-data-[dense=true]:text-[0.85em]">{r.label}</dt>
+              <dd className="min-w-0 whitespace-pre-line break-words text-right font-medium group-data-[dense=true]:text-left">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {section.text && <p className="mt-[0.5em] whitespace-pre-line leading-relaxed">{section.text}</p>}
+    </section>
+  );
+}
+
+/** Contact details sit in the sidebar under the name; labels above values to suit the narrow column. */
+function SideSection({ section }: { section: ViewSection }) {
+  return (
+    <section className="mt-[1.6em]">
+      <h3 className="mb-[0.5em] text-[0.75em] font-semibold uppercase tracking-[0.25em] text-[#827773]">{section.heading}</h3>
+      <dl className="space-y-[0.45em] text-[0.9em]">
+        {section.rows.map((r) => (
+          <div key={r.label}>
+            <dt className="text-[0.85em] text-[#827773]">{r.label}</dt>
+            <dd className="whitespace-pre-line break-words font-medium">{r.value}</dd>
           </div>
         ))}
       </dl>
@@ -18,20 +38,24 @@ function Section({ heading, rows }: { heading: string; rows: Row[] }) {
 }
 
 export function MinimalTemplate({ view }: { view: BiodataView }) {
+  const contact = view.sections.find((s) => s.id === 'contact');
+  const main = view.sections.filter((s) => s.id !== 'contact');
   return (
-    <div className="grid h-full grid-cols-[34%_1fr] bg-white text-[#2B2423]">
+    <div className="grid min-h-full grid-cols-[34%_1fr] bg-white text-[#2B2423]">
       <aside className="flex flex-col bg-[#F8F1E8] px-[1.8em] py-[2.4em]">
-        <div className="aspect-[4/5] w-full overflow-hidden rounded-[0.4em]">
-          <Avatar photoUrl={view.photoUrl} tone="#E8DCC6" />
-        </div>
-        <h2 className="mt-[1.2em] font-display text-[2em] font-semibold leading-tight">{view.name}</h2>
+        {view.photo && (
+          <div className="mb-[1.2em] aspect-[4/5] w-full overflow-hidden rounded-[0.4em]">
+            <Avatar photo={view.photo} tone="#E8DCC6" />
+          </div>
+        )}
+        {view.name && <h2 className="font-display text-[2em] font-semibold leading-tight">{view.name}</h2>}
         <p className="mt-[0.6em] text-[0.8em] uppercase tracking-[0.25em] text-[#827773]">{view.title}</p>
-        <p className="mt-auto text-[0.9em] leading-relaxed text-[#2B2423]/80">{view.about.text}</p>
+        {contact && <SideSection section={contact} />}
+        {view.about && <p className="mt-auto whitespace-pre-line pt-[1.5em] text-[0.9em] leading-relaxed text-[#2B2423]/80">{view.about.text}</p>}
       </aside>
-      <main className="space-y-[2em] px-[2.2em] py-[2.4em]">
-        <Section heading={view.personal.heading} rows={view.personal.rows} />
-        <Section heading={view.family.heading} rows={view.family.rows} />
-      </main>
+      <div className="min-w-0 space-y-[2em] px-[2.2em] py-[2.4em] group-data-[dense=true]:space-y-[1.2em]">
+        {main.map((s) => <Section key={s.id} section={s} />)}
+      </div>
     </div>
   );
 }

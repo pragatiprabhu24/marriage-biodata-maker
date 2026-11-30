@@ -1,10 +1,23 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Suspense, useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/components/Logo';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ProfileMenu } from '@/features/account/ProfileMenu';
+import { useSession } from '@/features/auth/useSession';
+import { SessionLoading } from '@/features/auth/RouteGuards';
+
+/**
+ * Freezes the matched route element at mount, so the page that is animating out keeps
+ * rendering its own content instead of the new route (otherwise forms remount mid-transition).
+ */
+function FrozenOutlet() {
+  const outlet = useOutlet();
+  const [frozen] = useState(outlet);
+  return frozen;
+}
 
 const NAV = [
   { to: '/templates', key: 'templates' },
@@ -17,6 +30,7 @@ function Header() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { user, status } = useSession();
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -31,17 +45,25 @@ function Header() {
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {NAV.map((n) => <NavLink key={n.to} to={n.to} className={linkClass}>{t(`nav.${n.key}`)}</NavLink>)}
         </nav>
-        <div className="hidden items-center gap-3 md:flex">
-          <LanguageSwitcher />
-          <Link to="/login" className="text-sm font-medium text-ink/80 hover:text-wine">{t('nav.login')}</Link>
-          <Link to="/register" className="btn-primary !px-5 !py-2.5">{t('nav.register')}</Link>
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-3 md:flex">
+            <LanguageSwitcher />
+            {status === 'unauthenticated' || status === 'error' ? (
+              <>
+                <Link to="/login" className="text-sm font-medium text-ink/80 hover:text-wine">{t('nav.login')}</Link>
+                <Link to="/register" className="btn-primary !px-5 !py-2.5">{t('nav.register')}</Link>
+              </>
+            ) : null}
+          </div>
+          {status === 'loading' && <span className="h-9 w-9 animate-pulse rounded-full bg-gold-soft" aria-hidden="true" />}
+          {user && <ProfileMenu user={user} />}
+          <button
+            type="button" className="rounded-full p-2 md:hidden" onClick={() => setOpen((o) => !o)}
+            aria-expanded={open} aria-label={open ? t('nav.close') : t('nav.menu')}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-        <button
-          type="button" className="rounded-full p-2 md:hidden" onClick={() => setOpen((o) => !o)}
-          aria-expanded={open} aria-label={open ? t('nav.close') : t('nav.menu')}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
       </div>
       <AnimatePresence>
         {open && (
@@ -52,10 +74,14 @@ function Header() {
             <div className="container-page flex flex-col gap-4 py-5">
               {NAV.map((n) => <NavLink key={n.to} to={n.to} className={linkClass}>{t(`nav.${n.key}`)}</NavLink>)}
               <LanguageSwitcher />
-              <div className="flex gap-3">
-                <Link to="/login" className="btn-secondary flex-1">{t('nav.login')}</Link>
-                <Link to="/register" className="btn-primary flex-1">{t('nav.register')}</Link>
-              </div>
+              {user ? (
+                <Link to="/dashboard" className="btn-primary">{t('menu.dashboard')}</Link>
+              ) : status !== 'loading' && (
+                <div className="flex gap-3">
+                  <Link to="/login" className="btn-secondary flex-1">{t('nav.login')}</Link>
+                  <Link to="/register" className="btn-primary flex-1">{t('nav.register')}</Link>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
@@ -112,7 +138,11 @@ export function MarketingLayout() {
           exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.25 }}
         >
-          <Outlet />
+          {/* Suspense must sit inside <main>: if a lazy page suspended to a boundary above it,
+              React would hide <main> mid fade-in and Framer Motion would leave it at opacity 0. */}
+          <Suspense fallback={<SessionLoading />}>
+            <FrozenOutlet />
+          </Suspense>
         </motion.main>
       </AnimatePresence>
       <Footer />

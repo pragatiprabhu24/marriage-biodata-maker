@@ -59,13 +59,15 @@
     "creator": { "name": "Creator", "blurb": "For bureaus and large families." },
     "per": { "free": "forever", "one-time": "one-time", "subscription": "for 30 days" },
     "popular": "Most popular",
+    "current": "Your current plan", "included": "Included with every account",
+    "soon": "Online payments are coming soon.",
     "cta": { "free": "Start free", "premium": "Get Premium", "creator": "Become a Creator" },
     "features": {
       "freeTemplates": "Free templates", "basicCreation": "Basic biodata creation", "livePreview": "Live preview", "limitedPdf": "Limited PDF download",
       "premiumTemplates": "Premium templates", "noWatermark": "Watermark-free PDF", "pdfAndImage": "PDF and image export", "unlimitedEdits": "Unlimited edits for the purchased biodata",
       "multipleProfiles": "Multiple biodata profiles", "multipleDownloads": "Multiple downloads", "cloudManagement": "Cloud profile management"
     },
-    "note": "Prices are in Indian rupees and include applicable taxes. Payments launch together with accounts."
+    "note": "Prices are in Indian rupees and include applicable taxes."
   },
   "faq": {
     "title": "Questions, answered",
@@ -84,12 +86,114 @@
     "name": "Full name", "email": "Email", "password": "Password", "confirm": "Confirm password",
     "submitLogin": "Log in", "submitRegister": "Create account", "submitting": "Please wait…",
     "forgot": "Forgot password?", "noAccount": "New here?", "haveAccount": "Already have an account?",
-    "google": "Continue with Google", "or": "or",
-    "unavailable": "Accounts are not available yet. Sign-in is being built and will be switched on soon.",
+    "google": "Continue with Google", "googleRegister": "Sign up with Google", "or": "or",
+    "googleFailed": "Google sign-in did not complete. Please try again or use your email.",
+    "signingIn": "Signing in…", "creatingAccount": "Creating your account…",
+    "showPassword": "Show password", "hidePassword": "Hide password",
+    "newPassword": "New password",
+    "passwordRule": "At least 8 characters, with letters and numbers.",
+    "strength": { "label": "Strength: {{level}}", "0": "", "1": "Weak", "2": "Fair", "3": "Good", "4": "Strong" },
+    "acceptTerms": "I agree to the <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>.",
+    "forgotTitle": "Forgot your password?",
+    "forgotDesc": "Enter the email you signed up with and we will send you a link to choose a new password.",
+    "forgotSent": "If an account exists for that email, a reset link is on its way. The link expires in 30 minutes. Check your spam folder if it does not arrive.",
+    "sendResetLink": "Send reset link", "backToLogin": "Back to log in",
+    "reset": {
+      "title": "Choose a new password", "desc": "Pick a password you have not used here before.",
+      "submit": "Save new password", "requestNew": "Request a new link",
+      "expired": "This reset link has expired. Links are valid for 30 minutes.",
+      "invalid": "This reset link is not valid or has already been used."
+    },
+    "unavailable": "Cannot reach the server. Make sure the backend is running (pnpm dev:backend), then try again.",
     "errors": {
       "name": "Please enter your name.", "email": "Enter a valid email address.", "passwordMin": "Use at least 8 characters.",
-      "passwordMatch": "Passwords do not match.", "required": "This field is required."
+      "passwordMax": "Use 128 characters or fewer.", "passwordWeak": "Include both letters and numbers.",
+      "passwordMatch": "Passwords do not match.", "required": "This field is required.",
+      "terms": "Please accept the terms and privacy policy to continue.",
+      "badCredentials": "That email and password don't match. Check them and try again."
     }
+  },
+  "common": {
+    "loading": "Loading…", "retry": "Try again", "close": "Close", "cancel": "Cancel",
+    "saveChanges": "Save changes", "saving": "Saving…", "saved": "Saved", "deleting": "Deleting…"
+  },
+  "menu": {
+    "open": "Account menu for {{name}}", "label": "Account",
+    "dashboard": "My Dashboard", "biodata": "My Biodata", "settings": "Account Settings",
+    "billing": "Billing & Plans", "help": "Help & Support", "logout": "Log out", "loggingOut": "Logging out…",
+    "plan": "{{plan}} plan"
+  },
+  "dashboard": {
+    "title": "Welcome back!", "subtitle": "Let's create something beautiful.",
+    "createNew": "Create New Biodata", "createBiodata": "Create Biodata", "summary": "Summary",
+    "saved": "Saved Biodata", "downloads": "Total Downloads", "plan": "Current Plan",
+    "recent": "Recent Biodata", "viewAll": "View all",
+    "emptyTitle": "Your first biodata starts here.",
+    "emptyDesc": "Choose a language and a template. You can change both at any time."
+  },
+  "biodata": {
+    "listDesc": "Every biodata you have created, newest first.",
+    "newTitle": "Create new biodata", "newDesc": "Start with a title, a language and a template. Everything can be changed later.",
+    "editDesc": "Update the title, language and template.",
+    "titleLabel": "Biodata title", "titlePlaceholder": "e.g. Ananya — family copy",
+    "titleHint": "Only you see this title. It helps you tell biodata apart.",
+    "titleRequired": "Please give your biodata a title.", "titleTooLong": "Use 120 characters or fewer.",
+    "languageLabel": "Biodata language", "templateLabel": "Template",
+    "premiumTemplate": "Premium template",
+    "create": "Create biodata", "creating": "Creating…",
+    "createdNotice": "Your biodata has been created.",
+    "editorSoon": "The step-by-step editor for personal, family and photo details is being built. Until then you can set the title, language and template here.",
+    "sampleNotice": "Shown with sample details. Your own details will appear once the editor is available.",
+    "edit": "Edit", "preview": "Preview", "previewOf": "Preview {{title}}",
+    "download": "Download PDF", "downloadSoon": "PDF download is coming with the editor.",
+    "moreActions": "More actions for {{title}}", "duplicate": "Duplicate", "delete": "Delete",
+    "edited": "Edited {{date}}",
+    "deleteTitle": "Delete this biodata?", "deleteDesc": "\"{{title}}\" will be removed from your account.",
+    "notFound": "This biodata could not be found.", "backToList": "All biodata"
+  },
+  "settings": {
+    "subtitle": "Manage your profile, security and preferences.",
+    "sectionsNav": "Settings sections",
+    "nav": { "profile": "Personal information", "security": "Security", "preferences": "Preferences", "billing": "Billing", "danger": "Danger zone" },
+    "personal": "Personal information", "personalDesc": "How you appear in VivahCraft.",
+    "uploadPhoto": "Upload photo", "changePhoto": "Change photo", "removePhoto": "Remove", "uploading": "Uploading…",
+    "photoHint": "JPG, PNG or WebP, up to 2 MB. Only you can see this photo.",
+    "photoType": "Please choose a JPG, PNG or WebP image.", "photoSize": "Photo must be 2 MB or smaller.",
+    "emailLocked": "For your security, changing your email is not available yet.",
+    "updateProfile": "Update profile",
+    "security": "Security", "securityDesc": "Keep your account safe.",
+    "changePassword": "Change password", "setPassword": "Set a password",
+    "currentPassword": "Current password", "updatePassword": "Update password",
+    "passwordChanged": "Password updated. Other devices have been signed out.",
+    "sessions": "Signed-in devices", "sessionsDesc": "Sign out everywhere except this device.",
+    "signOutOthers": "Sign out other devices", "signedOutOthers": "All other devices have been signed out.",
+    "preferences": "Preferences", "preferencesDesc": "Languages used by default.",
+    "uiLanguage": "Interface language", "biodataLanguage": "Default biodata language",
+    "billing": "Billing", "billingDesc": "Your plan and purchases.",
+    "danger": "Danger zone", "dangerDesc": "These actions cannot be undone.",
+    "typeDelete": "Type DELETE to confirm",
+    "biodataDeleted": "{{count}} biodata deleted.",
+    "delete": {
+      "biodata": {
+        "title": "Delete all biodata", "desc": "Permanently erase every biodata in your account.", "cta": "Delete all biodata",
+        "confirmTitle": "Delete all biodata?", "confirmDesc": "Every biodata in your account will be permanently erased. Your account stays open."
+      },
+      "account": {
+        "title": "Delete account", "desc": "Permanently delete your account, biodata and photo.", "cta": "Delete account",
+        "confirmTitle": "Delete your account?", "confirmDesc": "Your account, all biodata and your photo will be permanently deleted. This cannot be undone."
+      }
+    }
+  },
+  "billing": {
+    "subtitle": "Your plan, purchases and available upgrades.",
+    "currentPlan": "Current plan", "status": "Status", "purchases": "Purchases", "manage": "Manage subscription",
+    "managePlan": "Manage plan", "freeBadge": "Free", "premiumBadge": "Premium",
+    "freeStatus": "Free forever", "lifetimeStatus": "Active", "activeUntil": "Active until {{date}}",
+    "history": "Purchase history", "noPayments": "No purchases yet.",
+    "date": "Date", "plan": "Plan", "amount": "Amount",
+    "paymentStatus": { "captured": "Paid", "created": "Pending", "failed": "Failed", "refunded": "Refunded" },
+    "available": "Available plans",
+    "paymentsSoon": "Online payments are not switched on yet. Your plan is free, and upgrades will be available here soon."
   },
   "footer": {
     "about": "Beautiful marriage biodata in your own language.",

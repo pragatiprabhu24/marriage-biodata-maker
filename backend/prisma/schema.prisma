@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // switch to "postgresql" and set DATABASE_URL to move to Postgres
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                       String    @id @default(cuid())
+  email                    String    @unique
+  name                     String
+  passwordHash             String?
+  googleId                 String?   @unique
+  emailVerified            Boolean   @default(false)
+  /// Bumped on password change / "sign out everywhere"; sessions carrying an older value are rejected.
+  tokenVersion             Int       @default(0)
+  /// Stored file name inside UPLOAD_DIR/avatars. Never exposed publicly.
+  avatarFile               String?
+  preferredUiLanguage      String?
+  preferredBiodataLanguage String?
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+  deletedAt                DateTime?
+
+  resetTokens PasswordResetToken[]
+  biodata     Biodata[]
+  payments    Payment[]
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  /// SHA-256 of the token; the raw token only ever exists in the email link.
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Biodata {
+  id         String    @id @default(cuid())
+  userId     String
+  title      String
+  language   String
+  templateId String
+  /// JSON-encoded form content. Filled in by the editor.
+  content    String    @default("{}")
+  downloads  Int       @default(0)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+}
+
+model Payment {
+  id                String   @id @default(cuid())
+  userId            String
+  planId            String
+  amountPaise       Int
+  currency          String   @default("INR")
+  /// created | captured | failed | refunded
+  status            String
+  razorpayOrderId   String   @unique
+  razorpayPaymentId String?  @unique
+  /// For subscription plans: end of the paid period.
+  validUntil        DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

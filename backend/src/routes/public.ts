@@ -3,8 +3,13 @@ import { LANGUAGES, PLANS, TEMPLATES } from '@vivahcraft/shared';
 
 export const publicRouter = Router();
 
-publicRouter.get('/health', (_req, res) => {
-  res.json({ data: { status: 'ok' } });
+/**
+ * Liveness check. `yourIp` is the address the API sees for the caller (used for rate limiting);
+ * after deploying, it should match your real public IP. If it shows a proxy address, adjust TRUST_PROXY.
+ */
+publicRouter.get('/health', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ data: { status: 'ok', yourIp: req.ip } });
 });
 
 publicRouter.get('/templates', (_req, res) => {

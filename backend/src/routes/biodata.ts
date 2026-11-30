@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import { createReadStream } from 'node:fs';
 import { z } from 'zod';
 import {
   LANGUAGE_CODES, TEMPLATES, biodataContentSchema, biodataTitleSchema, parseBiodataContent,
@@ -11,7 +10,7 @@ import { asyncHandler } from '../utils/asyncHandler';
 import { currentUser, requireAuth } from '../middleware/requireAuth';
 import { singlePhoto } from '../middleware/imageUpload';
 import { getPlan } from '../services/billing';
-import { contentTypeFor, copyImage, deleteImage, detectImage, imagePath, imageVersion, saveImage } from '../services/avatars';
+import { copyImage, deleteImage, detectImage, imageVersion, saveImage, sendImage } from '../services/avatars';
 
 export const biodataRouter = Router();
 biodataRouter.use(requireAuth);
@@ -125,14 +124,7 @@ biodataRouter.post('/:id/photo', singlePhoto, asyncHandler(async (req, res) => {
 /** Owner only: biodata photos have no public URL. */
 biodataRouter.get('/:id/photo', asyncHandler(async (req, res) => {
   const row = await findOwned(currentUser(req).id, req.params.id!);
-  const p = row?.photoFile ? imagePath('biodata', row.photoFile) : null;
-  if (!row?.photoFile || !p) {
-    res.status(404).json({ error: { message: 'No photo' } });
-    return;
-  }
-  res.setHeader('Content-Type', contentTypeFor(row.photoFile));
-  res.setHeader('Cache-Control', 'private, max-age=86400');
-  createReadStream(p).on('error', () => res.status(404).end()).pipe(res);
+  await sendImage(res, 'biodata', row?.photoFile);
 }));
 
 biodataRouter.delete('/:id/photo', asyncHandler(async (req, res) => {

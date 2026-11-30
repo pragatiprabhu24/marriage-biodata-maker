@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import { createReadStream } from 'node:fs';
 import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
@@ -9,7 +8,7 @@ import { asyncHandler } from '../utils/asyncHandler';
 import { currentUser, requireAuth } from '../middleware/requireAuth';
 import { endSession, startSession } from '../services/session';
 import { toSessionUser } from '../services/users';
-import { avatarPath, contentTypeFor, deleteAvatar, deleteImage, detectImage, saveAvatar } from '../services/avatars';
+import { deleteAvatar, deleteImage, detectImage, saveAvatar, sendImage } from '../services/avatars';
 import { singlePhoto } from '../middleware/imageUpload';
 import { BCRYPT_ROUNDS } from './auth';
 
@@ -57,17 +56,9 @@ userRouter.post('/avatar', singlePhoto, asyncHandler(async (req, res) => {
 }));
 
 /** Own photo only, behind auth: there is no public URL for profile photos. */
-userRouter.get('/avatar', (req, res) => {
-  const file = currentUser(req).avatarFile;
-  const p = file ? avatarPath(file) : null;
-  if (!file || !p) {
-    res.status(404).json({ error: { message: 'No photo' } });
-    return;
-  }
-  res.setHeader('Content-Type', contentTypeFor(file));
-  res.setHeader('Cache-Control', 'private, max-age=86400');
-  createReadStream(p).on('error', () => res.status(404).end()).pipe(res);
-});
+userRouter.get('/avatar', asyncHandler(async (req, res) => {
+  await sendImage(res, 'avatars', currentUser(req).avatarFile);
+}));
 
 userRouter.delete('/avatar', asyncHandler(async (req, res) => {
   const me = currentUser(req);

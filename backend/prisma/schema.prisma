@@ -3,8 +3,11 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite" // switch to "postgresql" and set DATABASE_URL to move to Postgres
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  /// Pooled connection used by the app (on Neon: the "-pooler" host).
+  url       = env("DATABASE_URL")
+  /// Direct connection used by migrations. Same value as DATABASE_URL when not using a pooler.
+  directUrl = env("DIRECT_URL")
 }
 
 model User {

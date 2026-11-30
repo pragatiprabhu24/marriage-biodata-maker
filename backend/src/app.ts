@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
+import { env } from './config/env';
 import { isAllowedOrigin, originCheck } from './middleware/originCheck';
 import { publicRouter } from './routes/public';
 import { authRouter } from './routes/auth';
@@ -12,7 +13,7 @@ import { billingRouter } from './routes/billing';
 
 export function createApp() {
   const app = express();
-  app.set('trust proxy', 1);
+  app.set('trust proxy', env.TRUST_PROXY);
   app.use(helmet());
   app.use(cors({ origin: (origin, cb) => cb(null, isAllowedOrigin(origin)), credentials: true }));
   app.use(express.json({ limit: '1mb' }));

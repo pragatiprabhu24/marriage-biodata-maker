@@ -6,15 +6,16 @@
   "scripts": {
     "dev": "tsx watch --env-file=.env src/server.ts",
     "build": "tsc --noEmit",
-    "start": "tsx --env-file=.env src/server.ts",
-    "db:push": "prisma db push",
+    "start": "tsx src/server.ts",
     "db:studio": "prisma studio",
     "postinstall": "prisma generate",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "echo \"no tests yet\""
+    "test": "echo \"no tests yet\"",
+    "db:deploy": "prisma migrate deploy"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3",
     "@prisma/client": "6",
     "@vivahcraft/shared": "workspace:*",
     "bcryptjs": "^3.0.3",
@@ -26,6 +27,8 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "2",
     "nodemailer": "6",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.15",
     "zod": "^3.23.8"
   },
   "devDependencies": {
@@ -38,9 +41,10 @@
     "@types/node": "22",
     "@types/nodemailer": "6",
     "eslint": "^9.15.0",
-    "prisma": "6",
-    "tsx": "^4.19.2",
     "typescript": "~5.6.3",
     "typescript-eslint": "^8.15.0"
+  },
+  "engines": {
+    "node": ">=20.6"
   }
 }

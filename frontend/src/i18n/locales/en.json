@@ -11,10 +11,20 @@
     "desc": "Create elegant marriage biodata in multiple Indian languages. Choose a template, add your details, and download a beautiful PDF.",
     "cta1": "Create Free Biodata",
     "cta2": "Explore Templates",
-    "note": "No credit card needed. Optional details stay optional.",
     "previewLabel": "Live preview",
+    "badgeFree": "9 Indian languages · 100% free", "rotTitle": "Your marriage biodata, now in {{language}}", "tryLabel": "Try it — type your name", "namePlaceholder": "e.g. Ananya Deshmukh", "continue": "Continue — it's free", "perkFree": "100% free", "perkNoCard": "No credit card", "perkFast": "Ready in 2 minutes", "floatLangs": "9 languages",
     "previewLanguage": "Preview language",
     "previewTemplate": "Preview template"
+  },
+  "home": {
+    "wallTitle": "Your biodata, in your family’s language.",
+    "wallDesc": "The same details, printed beautifully in every language, each with fonts made for its script.",
+    "wallHint": "Tap any biodata to switch the whole site to that language.",
+    "switchTo": "Switch the site to {{language}}",
+    "current": "Your language", "prev": "Previous language", "next": "Next language",
+    "galleryTitle": "Pick a look that feels like your family",
+    "galleryDesc": "Three templates, four font styles and seven colours. Here are a few combinations, each in a different language.",
+    "createYours": "Create yours free"
   },
   "lang": {
     "title": "Write your biodata in your own language",
@@ -38,8 +48,8 @@
   },
   "how": {
     "title": "From details to PDF in minutes",
-    "s1": { "title": "Choose language and design", "desc": "Pick one of nine languages and a template that suits your family." },
-    "s2": { "title": "Add your details", "desc": "Fill a short step-by-step form. Skip anything you would rather not share." },
+    "s1": { "title": "Fill in your details", "desc": "A short step-by-step form. Skip anything you would rather not share." },
+    "s2": { "title": "Pick your design", "desc": "Choose a template, a font and a colour. The preview changes as you pick." },
     "s3": { "title": "Download your PDF", "desc": "Get a clean A4 document, ready to print or send." }
   },
   "feat": {
@@ -72,12 +82,12 @@
   "faq": {
     "title": "Questions, answered",
     "pageDesc": "Everything you may want to know before creating your biodata.",
-    "q1": { "q": "Is it really free to start?", "a": "Yes. You can create a biodata, use the free templates and see the live preview without paying. Free downloads are limited and carry a small watermark." },
+    "q1": { "q": "Is it really free to start?", "a": "Yes. VivahCraft is completely free right now: create as many biodata as you like, with every template and the live preview." },
     "q2": { "q": "Which languages are supported?", "a": "English, Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada and Malayalam. The document and the PDF use fonts made for each script." },
     "q3": { "q": "Do I have to share my religion, caste or income?", "a": "No. Those fields are optional and are left out of the document if you leave them empty." },
     "q4": { "q": "Who can see my biodata?", "a": "Only you. Biodata is private by default and there are no public links." },
     "q5": { "q": "Can I make a biodata for someone else?", "a": "Yes. Parents, siblings and marriage bureaus can create biodata on someone's behalf." },
-    "q6": { "q": "Can I delete my data?", "a": "Yes. You will be able to delete any biodata, or your whole account, from the dashboard." }
+    "q6": { "q": "Can I delete my data?", "a": "Yes. You can delete any biodata from your list, or your whole account from Account Settings." }
   },
   "final": { "title": "Ready to begin?", "desc": "Create your first biodata for free and see it come together as you type.", "cta": "Create Free Biodata" },
   "auth": {
@@ -129,16 +139,16 @@
     "saved": "Saved Biodata", "downloads": "Total Downloads", "plan": "Current Plan",
     "recent": "Recent Biodata", "viewAll": "View all",
     "emptyTitle": "Your first biodata starts here.",
-    "emptyDesc": "Choose a language and a template. You can change both at any time."
+    "emptyDesc": "Choose a template and fill in your details. You can change the template, font and colour at any time."
   },
   "biodata": {
     "listDesc": "Every biodata you have created, newest first.",
-    "newTitle": "Create new biodata", "newDesc": "Start with a title, a language and a template. Everything can be changed later.",
+    "newTitle": "Create new biodata", "newDesc": "Start with a title and a template. Everything can be changed later.",
     "editDesc": "Fill in your details step by step. Changes save automatically.",
     "titleLabel": "Biodata title", "titlePlaceholder": "e.g. Ananya — family copy",
     "titleHint": "Only you see this title. It helps you tell biodata apart.",
     "titleRequired": "Please give your biodata a title.", "titleTooLong": "Use 120 characters or fewer.",
-    "languageLabel": "Biodata language", "templateLabel": "Template",
+    "templateLabel": "Template",
     "premiumTemplate": "Premium template",
     "create": "Create biodata", "creating": "Creating…",
     "createdNotice": "Your biodata has been created.",
@@ -148,7 +158,7 @@
     "moreActions": "More actions for {{title}}", "duplicate": "Duplicate", "delete": "Delete",
     "edited": "Edited {{date}}",
     "deleteTitle": "Delete this biodata?", "deleteDesc": "\"{{title}}\" will be removed from your account.",
-    "notFound": "This biodata could not be found.", "backToList": "All biodata"
+    "notFound": "This biodata could not be found.", "completed": "Completed", "progressShort": "{{done}}/{{total}} done", "backToList": "All biodata"
   },
   "editor": {
     "stepsLabel": "Biodata sections",
@@ -165,7 +175,7 @@
       "contact": "How families can reach you. These details are printed on the biodata, so share only what you are comfortable with.",
       "about": "A few lines in your own words.",
       "photo": "A clear, recent photo. It is cropped to a portrait shape.",
-      "design": "Title, language and template. Changing them never loses your details."
+      "design": "Title, template, font style and colour. Changing them never loses your details."
     },
     "stepOf": "Step {{current}} of {{total}}", "needsAttention": "needs attention",
     "back": "Back", "next": "Next", "finish": "Back to dashboard",
@@ -185,7 +195,10 @@
     "aboutMe": "About me",
     "select": "Select…",
     "heightOption": "{{ft}} ft {{in}} in ({{cm}} cm)",
-    "scriptHint": "Type in any language or script. Labels are printed in {{language}}.",
+    "fontLabel": "Font style", "fonts": { "classic": "Classic", "modern": "Modern", "traditional": "Traditional", "elegant": "Elegant" },
+    "colorLabel": "Colour", "colors": { "maroon": "Maroon", "royalBlue": "Royal blue", "emerald": "Emerald", "rose": "Rose", "saffron": "Saffron", "purple": "Purple", "charcoal": "Charcoal" },
+    "progress": "{{done}} of {{total}} sections complete", "completed": "Biodata completed", "completedDesc": "All key details are filled in. You can still change anything.", "stepComplete": "complete",
+    "search": "Search…", "noResults": "No matches",
     "charsLeft": "{{count}} characters left",
     "showSection": "Show this section on the biodata",
     "placeholders": {
@@ -243,8 +256,8 @@
     "passwordChanged": "Password updated. Other devices have been signed out.",
     "sessions": "Signed-in devices", "sessionsDesc": "Sign out everywhere except this device.",
     "signOutOthers": "Sign out other devices", "signedOutOthers": "All other devices have been signed out.",
-    "preferences": "Preferences", "preferencesDesc": "Languages used by default.",
-    "uiLanguage": "Interface language", "biodataLanguage": "Default biodata language",
+    "preferences": "Preferences", "preferencesDesc": "One language for the site and every biodata you create.",
+    "uiLanguage": "Language",
     "billing": "Billing", "billingDesc": "Your plan and purchases.",
     "danger": "Danger zone", "dangerDesc": "These actions cannot be undone.",
     "typeDelete": "Type DELETE to confirm",

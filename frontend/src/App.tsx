@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { MarketingLayout } from '@/layouts/MarketingLayout';
 import { GuestRoute, ProtectedRoute, SessionLoading } from '@/features/auth/RouteGuards';
 import HomePage from '@/pages/HomePage';
+import { BILLING_ENABLED } from '@/config/features';
 
 const TemplatesPage = lazy(() => import('@/pages/TemplatesPage'));
 const LanguagesPage = lazy(() => import('@/pages/LanguagesPage'));
@@ -31,7 +32,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="templates" element={<TemplatesPage />} />
           <Route path="languages" element={<LanguagesPage />} />
-          <Route path="pricing" element={<PricingPage />} />
+          <Route path="pricing" element={BILLING_ENABLED ? <PricingPage /> : <Navigate to="/" replace />} />
           <Route path="faq" element={<FaqPage />} />
           <Route path="privacy" element={<LegalPage kind="privacy" />} />
           <Route path="terms" element={<LegalPage kind="terms" />} />
@@ -52,7 +53,7 @@ export default function App() {
             <Route path="biodata/:id" element={<BiodataDetailPage />} />
             <Route path="account" element={<Navigate to="/dashboard" replace />} />
             <Route path="account/settings" element={<AccountSettingsPage />} />
-            <Route path="account/billing" element={<BillingPage />} />
+            <Route path="account/billing" element={BILLING_ENABLED ? <BillingPage /> : <Navigate to="/dashboard" replace />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

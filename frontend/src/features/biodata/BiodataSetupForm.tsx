@@ -5,7 +5,8 @@ import { FormNotice, TextField } from '@/components/form/Field';
 import { BiodataPreview } from '@/templates/BiodataPreview';
 import type { BiodataInput } from '@/services/biodataService';
 import { layoutFor } from './templateLayout';
-import { LanguagePicker, TemplatePicker } from './Pickers';
+import { TemplatePicker } from './Pickers';
+import { useLanguageStore } from '@/stores/languageStore';
 
 interface Props {
   initial: BiodataInput;
@@ -17,10 +18,11 @@ interface Props {
   footer?: React.ReactNode;
 }
 
-/** Title, language and template, with the live preview updating as choices change. */
+/** Title and template, with the live preview updating as choices change. The biodata uses the site language. */
 export function BiodataSetupForm({ initial, submitLabel, pendingLabel, pending, error, onSubmit, footer }: Props) {
   const { t } = useTranslation();
   const reduce = useReducedMotion();
+  const language = useLanguageStore((s) => s.language);
   const [value, setValue] = useState<BiodataInput>(initial);
   const [titleError, setTitleError] = useState<string | undefined>();
 
@@ -30,7 +32,7 @@ export function BiodataSetupForm({ initial, submitLabel, pendingLabel, pending, 
     if (!title) return setTitleError(t('biodata.titleRequired'));
     if (title.length > 120) return setTitleError(t('biodata.titleTooLong'));
     setTitleError(undefined);
-    onSubmit({ ...value, title });
+    onSubmit({ ...value, title, language });
   };
 
   return (
@@ -42,7 +44,6 @@ export function BiodataSetupForm({ initial, submitLabel, pendingLabel, pending, 
           hint={<p className="text-xs text-muted">{t('biodata.titleHint')}</p>}
         />
 
-        <LanguagePicker value={value.language} onChange={(language) => setValue((v) => ({ ...v, language }))} />
         <TemplatePicker value={value.templateId} onChange={(templateId) => setValue((v) => ({ ...v, templateId }))} />
 
         {error && <FormNotice>{error}</FormNotice>}
@@ -56,8 +57,8 @@ export function BiodataSetupForm({ initial, submitLabel, pendingLabel, pending, 
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold">{t('hero.previewLabel')}</p>
         <div className="overflow-hidden rounded-xl border border-gold/30 shadow-soft">
           <AnimatePresence mode="wait">
-            <motion.div key={`${value.templateId}-${value.language}`} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.2 }}>
-              <BiodataPreview layout={layoutFor(value.templateId)} lang={value.language} />
+            <motion.div key={`${value.templateId}-${language}`} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.2 }}>
+              <BiodataPreview layout={layoutFor(value.templateId)} lang={language} />
             </motion.div>
           </AnimatePresence>
         </div>

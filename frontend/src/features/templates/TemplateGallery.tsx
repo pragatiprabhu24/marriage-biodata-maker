@@ -4,6 +4,7 @@ import { TEMPLATES } from '@vivahcraft/shared';
 import { Reveal } from '@/components/Reveal';
 import { useLanguageStore } from '@/stores/languageStore';
 import { TemplateCard } from './TemplateCard';
+import { BILLING_ENABLED } from '@/config/features';
 
 type Filter = 'all' | 'free' | 'premium';
 
@@ -19,7 +20,7 @@ export function TemplateGallery({ withFilters = false, limit }: { withFilters?: 
 
   return (
     <div>
-      {withFilters && (
+      {withFilters && BILLING_ENABLED && (
         <div className="mb-8 flex justify-center gap-2" role="group" aria-label={t('tpl.pageTitle')}>
           {(['all', 'free', 'premium'] as const).map((f) => (
             <button

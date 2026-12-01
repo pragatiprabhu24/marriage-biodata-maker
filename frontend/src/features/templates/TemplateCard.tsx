@@ -4,6 +4,7 @@ import { Crown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LanguageCode, TemplateMeta } from '@vivahcraft/shared';
 import { BiodataPreview } from '@/templates/BiodataPreview';
+import { BILLING_ENABLED } from '@/config/features';
 
 function Badge({ children, tone }: { children: React.ReactNode; tone: 'gold' | 'wine' | 'muted' }) {
   const cls = { gold: 'bg-gold-soft text-ink', wine: 'bg-wine text-ivory', muted: 'bg-ink/10 text-ink/70' }[tone];
@@ -34,7 +35,7 @@ export function TemplateCard({ template, lang }: { template: TemplateMeta; lang:
           </div>
         )}
         <div className="absolute left-3 top-3 flex gap-2">
-          {template.premium ? <Badge tone="wine"><Crown size={11} aria-hidden="true" />{t('tpl.premium')}</Badge> : <Badge tone="gold">{t('tpl.free')}</Badge>}
+          {BILLING_ENABLED && (template.premium ? <Badge tone="wine"><Crown size={11} aria-hidden="true" />{t('tpl.premium')}</Badge> : <Badge tone="gold">{t('tpl.free')}</Badge>)}
           {!ready && <Badge tone="muted">{t('tpl.soon')}</Badge>}
         </div>
       </div>

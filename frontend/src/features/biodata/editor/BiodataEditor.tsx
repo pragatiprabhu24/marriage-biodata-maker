@@ -4,9 +4,9 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Eye, Maximize2, Pencil } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Maximize2, Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, type BiodataSummary } from '@vivahcraft/shared';
+import type { BiodataSummary } from '@vivahcraft/shared';
 import { AccountPageHeader } from '@/components/AccountPageHeader';
 import { Dialog } from '@/components/Dialog';
 import { FormNotice } from '@/components/form/Field';
@@ -14,7 +14,9 @@ import { Seo } from '@/components/Seo';
 import { BiodataPreview } from '@/templates/BiodataPreview';
 import { buildView } from '@/templates/view';
 import { biodataKeys, biodataService } from '@/services/biodataService';
+import { useLanguageStore } from '@/stores/languageStore';
 import { layoutFor } from '../templateLayout';
+import { completionSummary, type CompletableStep } from '../completion';
 import { Autosaver, type SaveStatus } from './autosave';
 import { STEPS, editorSchema, editorValuesFrom, prepareForSave, type EditorValues, type StepId } from './editorSchema';
 import { SaveIndicator } from './SaveIndicator';
@@ -31,7 +33,7 @@ const STEP_FIELDS: Record<StepId, string[]> = {
   contact: ['content.contact'],
   about: ['content.about'],
   photo: [],
-  design: ['title', 'language', 'templateId'],
+  design: ['title', 'templateId', 'content.style'],
 };
 
 const hasErrorAt = (errors: object, path: string) =>
@@ -51,6 +53,7 @@ export function BiodataEditor({ biodata, justCreated }: { biodata: BiodataSummar
   const [overflow, setOverflow] = useState(false);
   const [photoVersion, setPhotoVersion] = useState(biodata.photoVersion);
   const [status, setStatus] = useState<SaveStatus>('saved');
+  const language = useLanguageStore((s) => s.language);
 
   const form = useForm<EditorValues>({
     defaultValues: editorValuesFrom(biodata),
@@ -78,6 +81,11 @@ export function BiodataEditor({ biodata, justCreated }: { biodata: BiodataSummar
   const saver = saverRef.current;
 
   useEffect(() => { saver.update(values); }, [saver, values]);
+
+  // A biodata prints in the site language; keep the stored language in step with it.
+  useEffect(() => {
+    if (form.getValues('language') !== language) form.setValue('language', language, { shouldDirty: true });
+  }, [form, language]);
 
   useEffect(() => {
     const onOnline = () => void saver.flush();
@@ -111,12 +119,13 @@ export function BiodataEditor({ biodata, justCreated }: { biodata: BiodataSummar
   const deferred = useDeferredValue(values);
   const photoUrl = biodataService.photoUrl(biodata.id, photoVersion);
   const view = useMemo(
-    () => buildView(deferred.content, { lang: deferred.language, photoUrl }),
-    [deferred, photoUrl],
+    () => buildView(deferred.content, { lang: language, photoUrl }),
+    [deferred, photoUrl, language],
   );
   const isEmpty = !view.name && view.sections.length === 0 && !view.about && !view.photo;
   const layout = layoutFor(deferred.templateId);
-  const languageName = LANGUAGES.find((l) => l.code === values.language)?.native ?? '';
+  const progress = useMemo(() => completionSummary(deferred.content, photoVersion !== null), [deferred.content, photoVersion]);
+  const stepDone = (s: StepId) => s !== 'design' && progress.steps[s as CompletableStep];
 
   const onPhotoUpdated = useCallback((b: BiodataSummary) => {
     setPhotoVersion(b.photoVersion);
@@ -176,19 +185,44 @@ export function BiodataEditor({ biodata, justCreated }: { biodata: BiodataSummar
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_430px]">
           <div className={`min-w-0 ${pane === 'preview' ? 'hidden lg:block' : ''}`}>
+            <div className="mb-6" aria-live="polite">
+              {progress.complete ? (
+                <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+                  <CheckCircle2 size={22} className="shrink-0 text-emerald-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-emerald-800">{t('editor.completed')}</p>
+                    <p className="text-xs text-emerald-700/80">{t('editor.completedDesc')}</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-gold/30 bg-white/70 px-4 py-3">
+                  <p className="text-sm font-medium text-ink">{t('editor.progress', { done: progress.done, total: progress.total })}</p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gold-soft" aria-hidden="true">
+                    <div className="h-full rounded-full bg-wine transition-[width] duration-500" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
+                  </div>
+                </div>
+              )}
+            </div>
             <nav aria-label={t('editor.stepsLabel')} className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:overflow-visible sm:px-0">
               <ol className="flex min-w-max gap-2 sm:min-w-0 sm:flex-wrap">
                 {STEPS.map((s, i) => {
                   const active = s === step;
                   const invalid = STEP_FIELDS[s].some((path) => hasErrorAt(errors, path));
+                  const done = !invalid && stepDone(s);
                   return (
                     <li key={s}>
                       <button
                         type="button" onClick={() => goTo(s)} aria-current={active ? 'step' : undefined}
                         className={`relative flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active ? 'border-wine bg-wine text-ivory' : 'border-gold/30 bg-white/70 text-ink/80 hover:border-wine/40'}`}
                       >
-                        <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${active ? 'bg-ivory/20' : 'bg-gold-soft text-ink/70'}`} aria-hidden="true">{i + 1}</span>
+                        <span
+                          className={`grid h-5 w-5 place-items-center rounded-full text-[11px] transition-colors ${done ? (active ? 'bg-ivory text-wine' : 'bg-emerald-600 text-white') : active ? 'bg-ivory/20' : 'bg-gold-soft text-ink/70'}`}
+                          aria-hidden="true"
+                        >
+                          {done ? <Check size={12} strokeWidth={3} /> : i + 1}
+                        </span>
                         {t(`editor.steps.${s}`)}
+                        {done && <span className="sr-only">({t('editor.stepComplete')})</span>}
                         {invalid && (
                           <>
                             <span className="h-2 w-2 rounded-full bg-wine ring-2 ring-ivory" aria-hidden="true" />
@@ -206,9 +240,6 @@ export function BiodataEditor({ biodata, justCreated }: { biodata: BiodataSummar
               <p className="text-xs font-semibold uppercase tracking-widest text-gold">{t('editor.stepOf', { current: stepIndex + 1, total: STEPS.length })}</p>
               <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-3xl font-semibold text-wine outline-none">{t(`editor.steps.${step}`)}</h2>
               <p className="mt-2 text-sm text-muted">{t(`editor.intro.${step}`)}</p>
-              {step !== 'photo' && step !== 'design' && (
-                <p className="mt-1 text-xs text-muted">{t('editor.scriptHint', { language: languageName })}</p>
-              )}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={step} className="mt-8"

@@ -6,7 +6,7 @@ import {
   PARENT_STATUSES, WEIGHT_MAX_KG, WEIGHT_MIN_KG, YES_NO, LANGUAGE_CODES, type LanguageCode,
 } from '@vivahcraft/shared';
 import { astroOptions } from '@/i18n/astro';
-import { LanguagePicker, TemplatePicker } from '../Pickers';
+import { ColorPicker, FontPicker, TemplatePicker } from '../Pickers';
 import type { EditorValues } from './editorSchema';
 import { SelectInput, TextArea, TextInput, Toggle } from './fields';
 
@@ -205,8 +205,9 @@ export function DesignStep() {
   return (
     <div className="space-y-8">
       <TextInput name="title" label={t('biodata.titleLabel')} placeholder={t('biodata.titlePlaceholder')} maxLength={120} hint={t('biodata.titleHint')} />
-      <Controller control={control} name="language" render={({ field }) => <LanguagePicker value={field.value} onChange={field.onChange} />} />
       <Controller control={control} name="templateId" render={({ field }) => <TemplatePicker value={field.value} onChange={field.onChange} />} />
+      <Controller control={control} name="content.style.font" render={({ field }) => <FontPicker value={field.value} onChange={field.onChange} />} />
+      <Controller control={control} name="content.style.color" render={({ field }) => <ColorPicker value={field.value} onChange={field.onChange} />} />
     </div>
   );
 }

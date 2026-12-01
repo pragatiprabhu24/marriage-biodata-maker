@@ -9,6 +9,7 @@ import { FormNotice } from '@/components/form/Field';
 import { biodataKeys, biodataService } from '@/services/biodataService';
 import { errorMessage } from '@/services/http';
 import { BiodataGrid, BiodataGridSkeleton, EmptyBiodata } from '@/features/biodata/BiodataGrid';
+import { BILLING_ENABLED } from '@/config/features';
 
 const RECENT = 3;
 
@@ -44,10 +45,10 @@ export default function DashboardPage() {
           {stats.isError ? (
             <FormNotice>{errorMessage(stats.error, unavailable)}</FormNotice>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className={`grid gap-4 ${BILLING_ENABLED ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
               <Reveal><StatCard Icon={FileText} label={t('dashboard.saved')} value={String(stats.data?.savedBiodata ?? 0)} loading={stats.isPending} to="/biodata" /></Reveal>
               <Reveal delay={0.05}><StatCard Icon={Download} label={t('dashboard.downloads')} value={String(stats.data?.totalDownloads ?? 0)} loading={stats.isPending} /></Reveal>
-              <Reveal delay={0.1}><StatCard Icon={Crown} label={t('dashboard.plan')} value={stats.data ? t(`price.${stats.data.plan}.name`) : ''} loading={stats.isPending} to="/account/billing" /></Reveal>
+              {BILLING_ENABLED && <Reveal delay={0.1}><StatCard Icon={Crown} label={t('dashboard.plan')} value={stats.data ? t(`price.${stats.data.plan}.name`) : ''} loading={stats.isPending} to="/account/billing" /></Reveal>}
             </div>
           )}
         </section>

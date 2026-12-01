@@ -1,4 +1,4 @@
-import { emptyBiodataContent, fullName, type BiodataContent, type LanguageCode } from '@vivahcraft/shared';
+import { emptyBiodataContent, fullName, type BiodataColor, type BiodataContent, type BiodataFont, type LanguageCode } from '@vivahcraft/shared';
 import i18n from '@/i18n';
 import { astroName } from '@/i18n/astro';
 
@@ -12,6 +12,8 @@ export interface BiodataView {
   photo: { url: string } | 'placeholder' | null;
   sections: ViewSection[];
   about: { heading: string; text: string } | null;
+  /** Font style and colour chosen in the Design step. */
+  style: { font: BiodataFont; color: BiodataColor };
 }
 export interface Row { label: string; value: string }
 export interface ViewSection {
@@ -52,7 +54,7 @@ interface BuildOptions {
 }
 
 /**
- * Turns entered details into what the templates print, in the biodata's own language.
+ * Turns entered details into what the templates print, in the given language.
  * Empty fields are left out, and so is any section that ends up empty or that the person hid.
  */
 export function buildView(c: BiodataContent, { lang, photoUrl, placeholderPhoto }: BuildOptions): BiodataView {
@@ -179,16 +181,21 @@ export function buildView(c: BiodataContent, { lang, photoUrl, placeholderPhoto 
     photo,
     sections: sections.filter((s) => s.rows.length > 0 || Boolean(s.text)),
     about: c.about.aboutMe ? { heading: t('bio.about'), text: c.about.aboutMe } : null,
+    style: { font: c.style.font, color: c.style.color },
   };
 }
 
-/** Sample biodata in the given language, used by marketing previews and the template picker. */
-export function buildSampleView(lang: LanguageCode): BiodataView {
+/**
+ * Sample biodata in the given language, used by marketing previews and the template picker.
+ * `name` and `style` let the home page show a visitor's own name and chosen look on the sample.
+ */
+export function buildSampleView(lang: LanguageCode, overrides: { name?: string; style?: Partial<BiodataContent['style']> } = {}): BiodataView {
   const t = i18n.getFixedT(lang);
   const s = (key: string) => t(`bio.sample.${key}`);
   const c = emptyBiodataContent();
+  c.style = { ...c.style, ...overrides.style };
   // Sample values are pre-translated display text, so they bypass the stored-value formats.
-  c.personal = { ...c.personal, firstName: s('name'), dateOfBirth: s('dob'), height: s('height'), religion: s('religion') };
+  c.personal = { ...c.personal, firstName: overrides.name?.trim() || s('name'), dateOfBirth: s('dob'), height: s('height'), religion: s('religion') };
   c.career = { ...c.career, education: s('education'), occupation: s('occupation'), income: s('income'), workLocation: s('location') };
   c.family = { ...c.family, fatherName: s('father'), motherName: s('mother'), siblings: s('siblings') };
   c.about = { aboutMe: s('about') };

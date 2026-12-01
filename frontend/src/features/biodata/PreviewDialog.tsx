@@ -5,11 +5,13 @@ import { useTranslation } from 'react-i18next';
 import type { BiodataSummary } from '@vivahcraft/shared';
 import { Dialog } from '@/components/Dialog';
 import { BiodataPreview } from '@/templates/BiodataPreview';
+import { useLanguageStore } from '@/stores/languageStore';
 import { isBlankView, layoutFor, viewForBiodata } from './templateLayout';
 
 export function PreviewDialog({ biodata, onClose }: { biodata: BiodataSummary | null; onClose: () => void }) {
   const { t } = useTranslation();
-  const view = useMemo(() => (biodata ? viewForBiodata(biodata) : null), [biodata]);
+  const lang = useLanguageStore((s) => s.language);
+  const view = useMemo(() => (biodata ? viewForBiodata(biodata, lang) : null), [biodata, lang]);
   return (
     <Dialog
       open={Boolean(biodata)} onClose={onClose} title={biodata?.title ?? ''}

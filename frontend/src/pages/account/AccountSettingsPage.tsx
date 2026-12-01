@@ -7,8 +7,9 @@ import { SecuritySection } from '@/features/account/SecuritySection';
 import { PreferencesSection } from '@/features/account/PreferencesSection';
 import { BillingSummary } from '@/features/account/BillingSummary';
 import { DangerZone } from '@/features/account/DangerZone';
+import { BILLING_ENABLED } from '@/config/features';
 
-const SECTIONS = ['profile', 'security', 'preferences', 'billing', 'danger'] as const;
+const SECTIONS = ['profile', 'security', 'preferences', ...(BILLING_ENABLED ? ['billing'] : []), 'danger'];
 
 export default function AccountSettingsPage() {
   const { t } = useTranslation();
@@ -31,7 +32,7 @@ export default function AccountSettingsPage() {
           <ProfileSection user={user} />
           <SecuritySection user={user} />
           <PreferencesSection user={user} />
-          <BillingSummary />
+          {BILLING_ENABLED && <BillingSummary />}
           <DangerZone user={user} />
         </div>
       </div>

@@ -4,6 +4,7 @@ import { ClassicTemplate } from './ClassicTemplate';
 import { RoyalTemplate } from './RoyalTemplate';
 import { MinimalTemplate } from './MinimalTemplate';
 import { buildSampleView, type BiodataView } from './view';
+import { themeVars } from './theme';
 
 const LAYOUTS: Record<TemplateLayout, (p: { view: BiodataView }) => JSX.Element> = {
   classic: ClassicTemplate,
@@ -98,8 +99,8 @@ export function BiodataPreview({ layout, view, lang = 'en', className = '', onOv
         ref={pageRef}
         data-dense={dense}
         lang={data.lang}
-        className="biodata-page group aspect-[210/297] w-full overflow-hidden bg-white font-sans"
-        style={{ fontSize: fontSizeFor(scale), lineHeight: 1.35 }}
+        className="biodata-page group aspect-[210/297] w-full overflow-hidden bg-white font-bd-body"
+        style={{ ...themeVars(data.style.font, data.style.color), fontSize: fontSizeFor(scale), lineHeight: 1.35 }}
       >
         <Layout view={data} />
       </div>

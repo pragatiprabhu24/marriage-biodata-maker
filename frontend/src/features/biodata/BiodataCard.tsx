@@ -1,11 +1,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Copy, Download, Eye, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
+import { CheckCircle2, Copy, Download, Eye, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, type BiodataSummary } from '@vivahcraft/shared';
+import type { BiodataSummary } from '@vivahcraft/shared';
 import { BiodataPreview } from '@/templates/BiodataPreview';
+import { useLanguageStore } from '@/stores/languageStore';
 import { layoutFor, viewForBiodata } from './templateLayout';
+import { completionSummary } from './completion';
 
 interface Props {
   biodata: BiodataSummary;
@@ -65,10 +67,11 @@ function MoreActions({ biodata, onDuplicate, onDelete, busy }: Omit<Props, 'onPr
 
 export function BiodataCard({ biodata, onPreview, onDuplicate, onDelete, busy }: Props) {
   const { t, i18n } = useTranslation();
-  const lang = LANGUAGES.find((l) => l.code === biodata.language);
+  const lang = useLanguageStore((s) => s.language);
   const edited = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(biodata.updatedAt));
   const downloadHint = useId();
-  const view = useMemo(() => viewForBiodata(biodata), [biodata]);
+  const view = useMemo(() => viewForBiodata(biodata, lang), [biodata, lang]);
+  const progress = useMemo(() => completionSummary(biodata.content, biodata.photoVersion !== null), [biodata]);
 
   return (
     <motion.article layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} className="card flex flex-col p-4">
@@ -78,9 +81,20 @@ export function BiodataCard({ biodata, onPreview, onDuplicate, onDelete, busy }:
         </div>
       </button>
       <div className="mt-4 flex-1">
-        <h3 className="truncate font-sans text-lg font-semibold text-ink">{biodata.title}</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="truncate font-sans text-lg font-semibold text-ink">{biodata.title}</h3>
+          {progress.complete ? (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+              <CheckCircle2 size={13} aria-hidden="true" />{t('biodata.completed')}
+            </span>
+          ) : (
+            <span className="shrink-0 rounded-full bg-gold-soft/70 px-2.5 py-1 text-xs font-medium text-ink/70">
+              {t('biodata.progressShort', { done: progress.done, total: progress.total })}
+            </span>
+          )}
+        </div>
         <p className="mt-0.5 text-xs text-muted">
-          {t(`tplItems.${biodata.templateId}.name`)} · {lang?.native} · {t('biodata.edited', { date: edited })}
+          {t(`tplItems.${biodata.templateId}.name`)} · {t('biodata.edited', { date: edited })}
         </p>
       </div>
       <div className="mt-4 flex items-center gap-2">

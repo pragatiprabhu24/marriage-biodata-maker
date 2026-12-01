@@ -46,6 +46,11 @@ export const EDUCATION_LEVELS = ['highSchool', 'diploma', 'graduate', 'postGradu
 export const OCCUPATION_TYPES = ['privateJob', 'governmentJob', 'business', 'selfEmployed', 'professional', 'student', 'notWorking'] as const;
 export const PARENT_STATUSES = ['alive', 'late'] as const;
 export const FAMILY_TYPES = ['joint', 'nuclear'] as const;
+/** Look of the printed biodata, chosen in the Design step. The first entry is the default. */
+export const BIODATA_FONTS = ['classic', 'modern', 'traditional', 'elegant'] as const;
+export const BIODATA_COLORS = ['maroon', 'royalBlue', 'emerald', 'rose', 'saffron', 'purple', 'charcoal'] as const;
+export type BiodataFont = (typeof BIODATA_FONTS)[number];
+export type BiodataColor = (typeof BIODATA_COLORS)[number];
 
 const dateOfBirth = z
   .string()
@@ -159,6 +164,10 @@ export const biodataContentSchema = z.object({
     horoscope: z.boolean().default(true),
     contact: z.boolean().default(true),
     expectations: z.boolean().default(true),
+  }).default({}),
+  style: z.object({
+    font: z.enum(BIODATA_FONTS).catch('classic').default('classic'),
+    color: z.enum(BIODATA_COLORS).catch('maroon').default('maroon'),
   }).default({}),
 });
 

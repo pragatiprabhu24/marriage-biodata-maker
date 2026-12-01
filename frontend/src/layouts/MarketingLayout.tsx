@@ -8,6 +8,7 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ProfileMenu } from '@/features/account/ProfileMenu';
 import { useSession } from '@/features/auth/useSession';
 import { SessionLoading } from '@/features/auth/RouteGuards';
+import { BILLING_ENABLED } from '@/config/features';
 
 /**
  * Freezes the matched route element at mount, so the page that is animating out keeps
@@ -22,9 +23,9 @@ function FrozenOutlet() {
 const NAV = [
   { to: '/templates', key: 'templates' },
   { to: '/languages', key: 'languages' },
-  { to: '/pricing', key: 'pricing' },
+  ...(BILLING_ENABLED ? [{ to: '/pricing', key: 'pricing' }] : []),
   { to: '/faq', key: 'faq' },
-] as const;
+];
 
 function Header() {
   const { t } = useTranslation();
@@ -90,10 +91,13 @@ function Header() {
   );
 }
 
-function Footer() {
+/** Pages that fill the screen edge to edge and should meet the footer without a gap. */
+const FLUSH_PATHS = new Set(['/login', '/register', '/forgot-password', '/reset-password']);
+
+function Footer({ flush }: { flush: boolean }) {
   const { t } = useTranslation();
   return (
-    <footer className="mt-24 border-t border-gold/25 bg-cream">
+    <footer className={`${flush ? '' : 'mt-24 '}border-t border-gold/25 bg-cream`}>
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
@@ -145,7 +149,7 @@ export function MarketingLayout() {
           </Suspense>
         </motion.main>
       </AnimatePresence>
-      <Footer />
+      <Footer flush={FLUSH_PATHS.has(pathname)} />
     </div>
   );
 }

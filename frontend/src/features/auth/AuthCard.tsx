@@ -1,20 +1,64 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { authService } from '@/services/authService';
+import { AuthShowcase, WelcomeWord } from './AuthShowcase';
 
-/** Shared frame for every auth screen. */
-export function AuthCard({ title, desc, children, footer }: { title: string; desc?: string; children: ReactNode; footer?: ReactNode }) {
+/** "V" monogram inside a slowly turning dashed gold ring. */
+function Monogram({ reduce }: { reduce: boolean | null }) {
   return (
-    <div className="pattern-dots px-5 py-14 sm:py-20">
-      <div className="mx-auto w-full max-w-md">
-        <div className="card bg-ivory/95 p-7 sm:p-9">
-          <p className="text-center text-gold" aria-hidden="true">✦</p>
-          <h1 className="mt-1 text-center text-4xl font-semibold text-wine">{title}</h1>
-          {desc && <p className="mt-2 text-center text-sm text-muted">{desc}</p>}
-          <div className="mt-8">{children}</div>
-        </div>
-        {footer && <div className="mt-6 text-center text-sm text-muted">{footer}</div>}
+    <div className="relative mx-auto grid h-16 w-16 place-items-center" aria-hidden="true">
+      <motion.svg
+        viewBox="0 0 64 64" className="absolute inset-0 h-full w-full text-gold"
+        animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+      >
+        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 5" />
+      </motion.svg>
+      <motion.span
+        className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-wine to-wine-dark font-display text-2xl text-ivory shadow-card"
+        initial={reduce ? false : { scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.15 }}
+      >
+        V
+      </motion.span>
+    </div>
+  );
+}
+
+/**
+ * Shared frame for every auth screen: an animated showcase on the left (large screens)
+ * and the form card on the right, which slides in with its contents following just after.
+ */
+export function AuthCard({ title, desc, children, footer }: { title: string; desc?: string; children: ReactNode; footer?: ReactNode }) {
+  const reduce = useReducedMotion();
+  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45, delay } });
+  return (
+    <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[1fr_1.05fr]">
+      <AuthShowcase />
+      <div className="relative flex items-center justify-center overflow-hidden px-5 py-12 sm:py-16">
+        <div className="pattern-dots absolute inset-0 opacity-70" aria-hidden="true" />
+        <motion.div
+          aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl"
+          animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="relative w-full max-w-md"
+          initial={reduce ? false : { opacity: 0, y: 28, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+        >
+          {/* Small screens get the changing "Welcome" above the card instead of the showcase. */}
+          <div className="mb-6 text-center lg:hidden">
+            <WelcomeWord className="font-display text-4xl text-wine" showName={false} />
+          </div>
+          <div className="card relative overflow-hidden bg-ivory/95 p-7 shadow-soft sm:p-9">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 animate-gradient-x bg-gradient-to-r from-wine via-gold to-wine bg-[length:200%_100%]" />
+            <Monogram reduce={reduce} />
+            <motion.h1 {...rise(0.1)} className="mt-4 text-center text-4xl font-semibold text-wine">{title}</motion.h1>
+            {desc && <motion.p {...rise(0.16)} className="mt-2 text-center text-sm text-muted">{desc}</motion.p>}
+            <motion.div {...rise(0.24)} className="mt-8">{children}</motion.div>
+          </div>
+          {footer && <motion.div {...rise(0.32)} className="mt-6 text-center text-sm text-muted">{footer}</motion.div>}
+        </motion.div>
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import type { SessionUser } from '@vivahcraft/shared';
 import { UserAvatar } from '@/components/UserAvatar';
 import { authService } from '@/services/authService';
 import { useSessionActions } from '@/features/auth/useSession';
+import { BILLING_ENABLED } from '@/config/features';
 
 interface Item { key: string; to?: string; Icon: LucideIcon; match?: (path: string) => boolean }
 
@@ -15,7 +16,7 @@ const ITEMS: Item[] = [
   { key: 'dashboard', to: '/dashboard', Icon: LayoutDashboard },
   { key: 'biodata', to: '/biodata', Icon: FileText, match: (p) => p.startsWith('/biodata') },
   { key: 'settings', to: '/account/settings', Icon: Settings },
-  { key: 'billing', to: '/account/billing', Icon: CreditCard },
+  ...(BILLING_ENABLED ? [{ key: 'billing', to: '/account/billing', Icon: CreditCard }] : []),
   { key: 'help', to: '/faq', Icon: LifeBuoy },
   { key: 'logout', Icon: LogOut },
 ];

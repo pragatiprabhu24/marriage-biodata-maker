@@ -1,5 +1,6 @@
-import { useFormContext, useWatch, type FieldPath } from 'react-hook-form';
+import { Controller, useFormContext, useWatch, type FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { Select, type SelectOption } from '@/components/form/Select';
 import type { EditorValues } from './editorSchema';
 
 type Name = FieldPath<EditorValues>;
@@ -75,16 +76,21 @@ export function TextArea({ name, label, hint, wide = true, maxLength, placeholde
   );
 }
 
-export function SelectInput({ name, label, hint, wide, options }: BaseProps & { options: { value: string; label: string }[] }) {
+export function SelectInput({ name, label, hint, wide, options }: BaseProps & { options: SelectOption[] }) {
   const { t } = useTranslation();
-  const { register } = useFormContext<EditorValues>();
+  const { control } = useFormContext<EditorValues>();
   const error = useFieldError(name);
   return (
     <Shell name={name} label={label} hint={hint} wide={wide} error={error}>
-      <select id={fieldId(name)} className="input" aria-invalid={!!error} aria-describedby={describedBy(name, error, hint)} {...register(name)}>
-        <option value="">{t('editor.select')}</option>
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      <Controller
+        control={control} name={name}
+        render={({ field }) => (
+          <Select
+            ref={field.ref} id={fieldId(name)} value={(field.value as string) ?? ''} onChange={field.onChange} onBlur={field.onBlur}
+            options={options} placeholder={t('editor.select')} allowClear invalid={!!error} describedBy={describedBy(name, error, hint)}
+          />
+        )}
+      />
     </Shell>
   );
 }
